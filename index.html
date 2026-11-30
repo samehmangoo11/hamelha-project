@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حمّلها - تحميل الفيديوهات مجاناً وبأعلى جودة بدون علامة مائية</title>
+  <meta name="description" content="أداة مجانية وسريعة لتحميل الفيديوهات من فيسبوك، تيك توك، وإنستغرام بصيغة MP4 وبجودة عالية مباشرة إلى جهازك، مع تطبيق مجاني للأندرويد.">
+  <meta name="keywords" content="تحميل فيديو فيسبوك, تنزيل فيديو تيك توك بدون علامة مائية, تحميل ريلز انستجرام, تطبيق تحميل فيديو">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- بيانات منظمة لمحركات البحث والذكاء الاصطناعي -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "حمّلها - أداة تحميل الفيديو",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "هل تحميل الفيديوهات عبر الموقع مجاني؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "نعم، الموقع والتطبيق مجانيان بالكامل ويعتمدان على استخراج الروابط المباشرة دون تخزين الملفات." }
+          },
+          {
+            "@type": "Question",
+            "name": "هل يدعم الموقع الفيديوهات المخلة أو المحمية؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "لا، النظام يطبق حظراً على الروابط والكلمات المخالفة ويدعم الفيديوهات العامة المتاحة." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+    header { background: rgba(30, 41, 59, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid #334155; padding: 14px 0; position: sticky; top: 0; z-index: 100; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: var(--primary); }
+    .app-btn-nav { background: var(--success); color: #fff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+
+    .ad-slot { background: #1e293b; border: 1px dashed #475569; border-radius: 10px; margin: 18px auto; padding: 14px; text-align: center; color: var(--muted); font-size: 0.85rem; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+
+    .hero { text-align: center; padding: 34px 0 18px; }
+    .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+    .hero p { color: var(--muted); margin-bottom: 22px; }
+
+    .download-box { background: var(--card); padding: 24px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 1px solid #334155; }
+    .input-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .input-wrapper { flex: 1; position: relative; min-width: 240px; }
+    input[type="url"] { width: 100%; padding: 15px 15px 15px 75px; border-radius: 10px; border: 2px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; outline: none; }
+    input[type="url"]:focus { border-color: var(--primary); }
+    .paste-btn { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); background: #334155; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+    .submit-btn { background: var(--primary); color: #fff; border: none; padding: 15px 28px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .submit-btn:hover { background: var(--primary-dark); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    #resultArea { margin-top: 22px; display: none; }
+    .video-card { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 18px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .video-thumb { width: 180px; border-radius: 8px; object-fit: cover; }
+    .video-info { flex: 1; text-align: right; min-width: 210px; }
+    .video-title { font-size: 1.05rem; margin-bottom: 12px; }
+    .quality-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .dl-link { background: var(--success); color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; display: inline-block; }
+    .error-msg { color: #fca5a5; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); padding: 12px; border-radius: 8px; margin-top: 14px; display: none; }
+
+    .app-section { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 16px; padding: 28px; margin: 36px 0; text-align: center; }
+    .app-section h2 { margin-bottom: 10px; }
+    .app-section p { color: var(--muted); margin-bottom: 18px; }
+    .apk-btn { background: var(--primary); color: #fff; padding: 13px 26px; border-radius: 10px; text-decoration: none; font-weight: 700; display: inline-block; }
+
+    .seo-content { margin: 32px 0; color: #cbd5e1; }
+    .seo-content h2 { color: #fff; margin: 22px 0 10px; font-size: 1.35rem; }
+    .faq-item { background: var(--card); padding: 15px 20px; border-radius: 10px; margin-bottom: 12px; border: 1px solid #334155; }
+    .faq-item h3 { font-size: 1.05rem; color: #fff; margin-bottom: 6px; }
+
+    footer { border-top: 1px solid #334155; padding: 24px 0; text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 44px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">حمّل<span>ها</span></a>
+    <a href="#download-app" class="app-btn-nav">تحميل التطبيق</a>
+  </div>
+</header>
+
+<main class="container">
+  <!-- مساحة إعلانية علوية: ضع كود Banner من Adsterra أو Monetag هنا -->
+  <div class="ad-slot" id="ad-top">مساحة إعلانية علوية</div>
+
+  <section class="hero">
+    <h1>تحميل الفيديوهات مجاناً وبروابط مباشرة</h1>
+    <p>الصق رابط الفيديو واحصل على خيارات التحميل المباشر فوراً بدون تخزين على خوادمنا</p>
+
+    <div class="download-box">
+      <div class="input-group">
+        <div class="input-wrapper">
+          <input type="url" id="videoUrl" placeholder="الصق رابط الفيديو هنا..." required>
+          <button type="button" class="paste-btn" onclick="pasteLink()">لصق</button>
+        </div>
+        <button type="button" class="submit-btn" id="fetchBtn" onclick="fetchVideo()">استخراج الرابط</button>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div id="resultArea">
+        <div class="video-card">
+          <img src="" alt="صورة معاينة الفيديو" class="video-thumb" id="thumbImg">
+          <div class="video-info">
+            <h3 class="video-title" id="videoTitle">عنوان الفيديو</h3>
+            <div class="quality-list" id="qualityList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- مساحة إعلانية وسطى: ضع كود Native Banner أو Social Bar هنا -->
+  <div class="ad-slot" id="ad-middle">مساحة إعلانية وسطى</div>
+
+  <!-- قسم تحميل التطبيق من نفس الموقع -->
+  <section class="app-section" id="download-app">
+    <h2>تحميل تطبيق أندرويد من الموقع مباشرة</h2>
+    <p>حمّل ملف التطبيق بصيغة APK وثبّته على هاتفك لاستخدام الأداة بواجهة أسرع وتجربة مخصصة.</p>
+    <!-- ارفع ملف التطبيق داخل مجلد app/hamelha-v1.apk في استضافة الموقع -->
+    <a href="/app/hamelha-v1.apk" class="apk-btn" download>تحميل التطبيق (APK)</a>
+  </section>
+
+  <!-- محتوى نصي لتصدر محركات البحث والذكاء الاصطناعي -->
+  <section class="seo-content">
+    <h2>كيف يعمل الموقع؟</h2>
+    <p>يستقبل الموقع الرابط الذي تدخله، يتحقق من توافقه مع سياسة الاستخدام، ثم يستخرج روابط الفيديو المباشرة لتنزيلها من المصدر دون تمرير الملفات عبر خوادمنا.</p>
+
+    <h2>الأسئلة الشائعة</h2>
+    <div class="faq-item">
+      <h3>هل تحميل الفيديوهات عبر الموقع مجاني؟</h3>
+      <p>نعم، الخدمة مجانية بالكامل ويمكن استخدامها عبر المتصفح أو عبر تطبيق الهاتف المتاح للتحميل من هذه الصفحة.</p>
+    </div>
+    <div class="faq-item">
+      <h3>لماذا لا يظهر رابط لبعض الفيديوهات؟</h3>
+      <p>قد يكون الفيديو خاصاً أو محمياً بصلاحيات مشاهدة، أو غيرت المنصة بنية روابطها مؤقتاً، أو يكون الرابط محظوراً بموجب مرشحات منع المحتوى المخل.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>أداة حمّلها © 2026 — لا يتم تخزين الفيديوهات على خوادمنا، ويُمنع استخدام الأداة في المحتوى المخل أو المخالف لحقوق النشر.</p>
+  </div>
+</footer>
+
+<script>
+  // استبدل هذا الرابط برابط Cloudflare Worker الخاص بك بعد النشر
+  const API_ENDPOINT = "https://your-worker-name.your-subdomain.workers.dev";
+
+  async function pasteLink() {
+    try {
+      const text = await navigator.clipboard.readText();
+      document.getElementById('videoUrl').value = text;
+    } catch (e) {
+      alert('تعذر الوصول للحافظة تلقائياً، يرجى لصق الرابط يدوياً.');
+    }
+  }
+
+  async function fetchVideo() {
+    const urlInput = document.getElementById('videoUrl').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+    const resultArea = document.getElementById('resultArea');
+    const fetchBtn = document.getElementById('fetchBtn');
+
+    errorMsg.style.display = 'none';
+    resultArea.style.display = 'none';
+
+    if (!urlInput) {
+      showError('يرجى إدخال رابط صحيح أولاً.');
+      return;
+    }
+
+    fetchBtn.disabled = true;
+    fetchBtn.innerText = 'جاري التحليل...';
+
+    try {
+      const res = await fetch(`${API_ENDPOINT}?url=${encodeURIComponent(urlInput)}`);
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        showError(data.error || 'تعذر استخراج رابط مباشر لهذا الفيديو.');
+      } else {
+        document.getElementById('thumbImg').src = data.thumbnail || '';
+        document.getElementById('videoTitle').innerText = data.title || 'فيديو جاهز للتحميل';
+        const list = document.getElementById('qualityList');
+        list.innerHTML = '';
+
+        data.links.forEach(item => {
+          const link = document.createElement('a');
+          link.href = item.url;
+          link.className = 'dl-link';
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.innerText = `تحميل (${item.quality})`;
+          list.appendChild(link);
+        });
+
+        resultArea.style.display = 'block';
+      }
+    } catch (err) {
+      showError('تعذر الاتصال بالخادم، حاول مجدداً بعد قليل.');
+    } finally {
+      fetchBtn.disabled = false;
+      fetchBtn.innerText = 'استخراج الرابط';
+    }
+  }
+
+  function showError(msg) {
+    const errorMsg = document.getElementById('errorMsg');
+    errorMsg.innerText = msg;
+    errorMsg.style.display = 'block';
+  }
+</script>
+</body>
+</html>
